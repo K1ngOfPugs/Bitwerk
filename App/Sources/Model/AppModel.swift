@@ -403,6 +403,46 @@ final class AppModel: ObservableObject {
         }
     }
 
+    // MARK: Reports
+
+    /// Plain-text report of the last scan: identification, coding and faults of every unit.
+    func scanReport() -> String {
+        let scan = vehicle ?? offlineVehicle?.scan
+        let list = isConnected ? units : (offlineVehicle?.scan.units ?? [])
+        var lines: [String] = ["Bitwerk scan report", String(repeating: "=", count: 19)]
+        lines.append("Vehicle: \(isConnected ? vehicleTitle : (offlineVehicle?.title ?? vehicleTitle))")
+        if let vin = scan?.vin { lines.append("VIN: \(vin)") }
+        if let km = scan?.mileageKm { lines.append("Mileage: \(km) km") }
+        if let volts = scan?.batteryVoltage { lines.append(String(format: "Battery: %.1f V", volts)) }
+        if let date = scan?.date { lines.append("Scanned: \(date.formatted(date: .abbreviated, time: .shortened))") }
+        lines.append("Control units: \(list.count), fault codes: \(list.reduce(0) { $0 + $1.faults.count })")
+        for unit in list {
+            lines.append("")
+            lines.append("\(unit.shortAddress) \(unit.descriptor.name) [\(unit.address.proto.displayName)]")
+            for field in unit.identification?.fields ?? [] {
+                lines.append("  \(field.title): \(field.value)")
+            }
+            if let coding = unit.coding {
+                lines.append("  Long coding: \(coding.hex)")
+            }
+            if unit.status == .unreachable {
+                lines.append("  Not responding")
+            }
+            if unit.faults.isEmpty {
+                if unit.status == .ok { lines.append("  No fault codes") }
+            } else {
+                lines.append("  \(unit.faults.count) fault code(s):")
+                for fault in unit.faults {
+                    var line = "  - \(fault.code) \(fault.title)"
+                    if let symptom = fault.symptom { line += " / \(symptom)" }
+                    line += " (\(fault.statusLabels.joined(separator: ", ")))"
+                    lines.append(line)
+                }
+            }
+        }
+        return lines.joined(separator: "\n")
+    }
+
     // MARK: History helpers
 
     private func makeEntry(_ kind: HistoryEntry.Kind, unit: ControlUnitInfo, before: String?, after: String?, detail: String?) -> HistoryEntry {

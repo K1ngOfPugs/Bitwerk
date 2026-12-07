@@ -68,6 +68,12 @@ public struct ScanProgress: Sendable {
     public var completed: Int
     public var total: Int
     public var fraction: Double { total == 0 ? 0 : Double(completed) / Double(total) }
+
+    public init(phase: String, completed: Int, total: Int) {
+        self.phase = phase
+        self.completed = completed
+        self.total = total
+    }
 }
 
 /// Finds and reads the control units of a car.

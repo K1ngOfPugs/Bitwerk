@@ -81,13 +81,24 @@ struct GarageView: View {
                         Button {
                             router.garagePath.append(.obdDashboard)
                         } label: { Label("OBD-II live data", systemImage: "gauge.with.dots.needle.33percent") }
+                        if !model.units.isEmpty {
+                            ShareLink(item: model.scanReport()) {
+                                Label("Share scan report", systemImage: "square.and.arrow.up")
+                            }
+                        }
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
                     .accessibilityLabel("More actions")
                     .disabled(model.isScanning)
                 } else if model.offlineVehicle != nil {
-                    Button("Close") { model.offlineVehicle = nil }
+                    HStack(spacing: 16) {
+                        ShareLink(item: model.scanReport()) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .accessibilityLabel("Share scan report")
+                        Button("Close") { model.offlineVehicle = nil }
+                    }
                 }
             }
         }
