@@ -14,6 +14,17 @@ public struct ControlUnitDescriptor: Hashable, Codable, Sendable, Identifiable {
     public var symbol: String
     public var category: Category
 
+    public init(address: UInt8?, name: String, requestID: UInt32? = nil, responseID: UInt32? = nil, logicalLink: String? = nil,
+                symbol: String = "cpu", category: Category = .other) {
+        self.address = address
+        self.name = name
+        self.requestID = requestID
+        self.responseID = responseID
+        self.logicalLink = logicalLink
+        self.symbol = symbol
+        self.category = category
+    }
+
     public enum Category: String, Codable, Sendable, CaseIterable {
         case powertrain, chassis, body, comfort, infotainment, assistance, electrical, other
 

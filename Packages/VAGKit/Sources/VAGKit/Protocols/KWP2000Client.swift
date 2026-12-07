@@ -16,8 +16,21 @@ public final class KWP2000Client: @unchecked Sendable {
         guard let service = req.first else { throw DiagnosticError.invalidResponse("empty request") }
         try await interface.select(address)
         var retries = 0
+        var reopened = false
         while true {
-            let resp = try await interface.transceive(req, timeout: timeout ?? defaultTimeout)
+            let resp: [UInt8]
+            do {
+                resp = try await interface.transceive(req, timeout: timeout ?? defaultTimeout)
+            } catch let error as DiagnosticError {
+                // TP2.0 channels close after a few idle seconds; open it again once.
+                guard case .adapter = error, !reopened else { throw error }
+                reopened = true
+                try await interface.select(address)
+                if req.first != 0x10 {
+                    _ = try? await interface.transceive([0x10, 0x89], timeout: 3)
+                }
+                continue
+            }
             if resp.first == 0x7F {
                 let code = NegativeResponseCode(resp.count > 2 ? resp[2] : 0x10)
                 if (code == .busyRepeatRequest || code == .routineNotComplete) && retries < 3 {

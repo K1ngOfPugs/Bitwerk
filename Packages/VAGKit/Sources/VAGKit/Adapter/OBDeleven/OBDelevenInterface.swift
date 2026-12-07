@@ -113,7 +113,13 @@ public final class OBDelevenInterface: DiagnosticInterface, @unchecked Sendable 
                 return Self.stripTP20Prefix(raw)
             }
         } catch let error as DiagnosticError {
-            if case .timeout = error { invalidateSelection() }
+            switch error {
+            case .timeout, .adapter:
+                // The adapter or the TP2.0 channel may be in an unknown state: set it up again next time.
+                invalidateSelection()
+            default:
+                break
+            }
             throw error
         }
     }

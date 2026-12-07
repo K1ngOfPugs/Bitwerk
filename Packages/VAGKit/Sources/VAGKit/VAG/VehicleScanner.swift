@@ -209,6 +209,8 @@ public final class VehicleScanner: @unchecked Sendable {
     public func read(_ unit: ControlUnitInfo, faults readFaults: Bool = true, coding readCoding: Bool = true, fullIdentification: Bool = false) async -> ControlUnitInfo {
         var info = unit
         info.lastScan = Date()
+        info.status = .notScanned
+        info.errorText = nil
         switch unit.address.proto {
         case .uds:
             let uds = UDSClient(interface: interface, address: unit.address)

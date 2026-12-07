@@ -31,9 +31,17 @@ public enum TweakCatalog {
     static let blockedWords = ["airbag", "seat belt", "seatbelt", "belt warning", "isofix", "crash", "pretension", "brake assist", "esc off", "abs"]
 
     public static func isAllowedAsTweak(_ label: CodingLabel) -> Bool {
-        let name = (label.name + " " + (label.category ?? "")).lowercased()
-        return label.bitIndex != nil && !blockedWords.contains { name.contains($0) }
+        label.bitIndex != nil && !isSafetyRelated(label)
     }
+
+    /// Labels that touch occupant safety or brake functions (never offered as one-tap tweaks).
+    public static func isSafetyRelated(_ label: CodingLabel) -> Bool {
+        let name = (label.name + " " + (label.category ?? "")).lowercased()
+        return blockedWords.contains { name.contains($0) }
+    }
+
+    /// VW addresses of safety-relevant control units (brakes, airbag, steering, ADAS).
+    public static let safetyRelevantAddresses: Set<UInt8> = [0x03, 0x13, 0x15, 0x23, 0x3C, 0x44, 0xA5]
 
     /// Tweaks available for the scanned units (units must have a coding whose length matches a pack).
     public static func available(for units: [ControlUnitInfo], chassisCode: String? = nil, library: LabelLibrary = .shared) -> [AvailableTweak] {

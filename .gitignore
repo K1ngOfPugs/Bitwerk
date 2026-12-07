@@ -9,3 +9,5 @@ build/
 xcuserdata/
 Packages/VAGKit/.build/
 Packages/VAGKit/Package.resolved
+App/Info.plist
+Payload/
