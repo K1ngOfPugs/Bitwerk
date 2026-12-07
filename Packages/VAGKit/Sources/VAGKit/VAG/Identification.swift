@@ -195,7 +195,18 @@ public enum VWTimestamp {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC") ?? .current
         let c = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
-        let year = UInt32(max(0, (c.year ?? 2000) - 2000) & 0x3F)
-        return year << 26 | UInt32(c.month ?? 1) << 22 | UInt32(c.day ?? 1) << 17 | UInt32(c.hour ?? 0) << 12 | UInt32(c.minute ?? 0) << 6 | UInt32(c.second ?? 0)
+        let year: UInt32 = UInt32(max(0, (c.year ?? 2000) - 2000) & 0x3F)
+        let month: UInt32 = UInt32(c.month ?? 1) & 0x0F
+        let day: UInt32 = UInt32(c.day ?? 1) & 0x1F
+        let hour: UInt32 = UInt32(c.hour ?? 0) & 0x1F
+        let minute: UInt32 = UInt32(c.minute ?? 0) & 0x3F
+        let second: UInt32 = UInt32(c.second ?? 0) & 0x3F
+        var packed: UInt32 = year << 26
+        packed |= month << 22
+        packed |= day << 17
+        packed |= hour << 12
+        packed |= minute << 6
+        packed |= second
+        return packed
     }
 }

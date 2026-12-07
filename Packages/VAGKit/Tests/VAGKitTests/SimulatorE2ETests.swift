@@ -280,3 +280,37 @@ final class SimulatorE2ETests: XCTestCase {
         }
     }
 }
+
+final class ScannerRecoveryTests: XCTestCase {
+    /// A unit that was unreachable in an earlier scan must report its real state when read again.
+    func testReadClearsPreviousUnreachableState() async throws {
+        let (interface, _) = Simulator.makeInterface(car: .mqbDemo())
+        let scanner = VehicleScanner(interface: interface)
+        let descriptor = try XCTUnwrap(ControlUnitCatalog.descriptor(address: 0x09))
+        var stale = ControlUnitInfo(descriptor: descriptor, address: try XCTUnwrap(descriptor.udsAddress))
+        stale.status = .unreachable
+        stale.errorText = "Control unit does not answer"
+        let fresh = await scanner.read(stale)
+        XCTAssertNotEqual(fresh.status, .unreachable)
+        XCTAssertNotEqual(fresh.status, .error)
+        XCTAssertNotNil(fresh.coding)
+        XCTAssertNotEqual(fresh.errorText, "Control unit does not answer")
+    }
+
+    func testDescriptorInitDefaults() {
+        let d = ControlUnitDescriptor(address: 0x46, name: "Comfort")
+        XCTAssertEqual(d.symbol, "cpu")
+        XCTAssertEqual(d.category, .other)
+        XCTAssertNil(d.udsAddress)
+        XCTAssertEqual(d.tp20Address, .tp20(0x46))
+    }
+
+    func testSafetyLabelsAreNeverTweaks() {
+        let airbag = CodingLabel(id: "a", byte: 1, bit: 0, name: "Airbag passenger deactivation", category: "Safety")
+        let drl = CodingLabel(id: "b", byte: 11, bit: 2, name: "Daytime running lights", category: "Lights")
+        XCTAssertTrue(TweakCatalog.isSafetyRelated(airbag))
+        XCTAssertFalse(TweakCatalog.isAllowedAsTweak(airbag))
+        XCTAssertTrue(TweakCatalog.isAllowedAsTweak(drl))
+        XCTAssertTrue(TweakCatalog.safetyRelevantAddresses.contains(0x15))
+    }
+}

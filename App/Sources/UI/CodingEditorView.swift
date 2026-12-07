@@ -279,14 +279,14 @@ struct CodingEditorView: View {
                     if isRefreshing {
                         ProgressRow(text: "Reading coding…")
                     } else if isLive {
-                        EmptyState(icon: "slider.horizontal.below.square.filled.and.square",
+                        EmptyState(icon: "slider.horizontal.3",
                                    title: "No long coding",
                                    message: noCodingMessage(unit),
                                    actionTitle: "Read coding") {
                             Task { await refresh() }
                         }
                     } else {
-                        EmptyState(icon: "slider.horizontal.below.square.filled.and.square",
+                        EmptyState(icon: "slider.horizontal.3",
                                    title: "No long coding",
                                    message: noCodingMessage(unit))
                     }

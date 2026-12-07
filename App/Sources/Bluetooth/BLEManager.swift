@@ -127,7 +127,7 @@ final class BLEManager: NSObject, ObservableObject, @unchecked Sendable {
             }
         }
         let link = BLELink(peripheral: peripheral, queue: queue)
-        lock.lock(); links[peripheral.identifier] = link; lock.unlock()
+        register(link)
         do {
             try await link.setup(timeout: timeout)
         } catch {
@@ -135,6 +135,11 @@ final class BLEManager: NSObject, ObservableObject, @unchecked Sendable {
             throw error
         }
         return link
+    }
+
+    private func register(_ link: BLELink) {
+        lock.lock(); defer { lock.unlock() }
+        links[link.peripheral.identifier] = link
     }
 
     private func takeConnectContinuation(for id: UUID) -> CheckedContinuation<CBPeripheral, Error>? {
