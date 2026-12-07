@@ -1,0 +1,897 @@
+{
+ "packs": [
+  {
+   "id": "vibesodb2.mqb_bcm_0x09",
+   "title": "MQB Central Electrics",
+   "platform": "MQB",
+   "chassisCodes": [
+    "5G",
+    "BA",
+    "AU",
+    "8V",
+    "5F",
+    "5E",
+    "3G",
+    "AD",
+    "BW",
+    "7L",
+    "NS",
+    "KH"
+   ],
+   "address": 9,
+   "requestID": 1806,
+   "codingLength": 30,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "drl_standard_active",
+     "byte": 11,
+     "bit": 2,
+     "name": "Daytime Running Lights (DRL) Active",
+     "detail": "Enables primary front daytime running lights operation in ignition ON position.",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "scandinavian_drl",
+     "byte": 12,
+     "bit": 0,
+     "name": "Scandinavian DRL (Rear Tail Lights Active with DRL)",
+     "detail": "Keeps rear LED/bulb taillights illuminated together with front Daytime Running Lights during daylight.",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "drl_off_with_handbrake",
+     "byte": 14,
+     "bit": 1,
+     "name": "Deactivate DRL when Electronic Parking Brake (EPB) Set",
+     "detail": "Switches off daytime running lights whenever vehicle is stationary with parking brake applied.",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "auto_lock_speed",
+     "byte": 0,
+     "bit": 4,
+     "name": "Automatic Door Auto-Lock (>15 km/h)",
+     "detail": "Automatically locks all doors when driving speed exceeds 15 km/h for anti-carjacking protection.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "auto_unlock_key_removal",
+     "byte": 0,
+     "bit": 5,
+     "name": "Automatic Door Auto-Unlock on Key Removal",
+     "detail": "Automatically unlocks all doors when ignition key is extracted or engine Start/Stop turned off.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "central_locking_remote_active",
+     "byte": 2,
+     "bit": 0,
+     "name": "Radio Remote Keyless Central Locking Active",
+     "detail": "Enables wireless RF receiver processing for factory remote key fobs.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "comfort_windows_remote",
+     "byte": 2,
+     "bit": 2,
+     "name": "Comfort Window Open / Close via Key Fob",
+     "detail": "Enables holding Lock/Unlock button on remote key fob to automatically roll all power windows up or down.",
+     "category": "Mirrors & Convenience",
+     "prerequisites": "Power electric windows."
+    },
+    {
+     "id": "sunroof_comfort_remote",
+     "byte": 2,
+     "bit": 4,
+     "name": "Panoramic Sunroof Comfort Open / Close via Key Fob",
+     "detail": "Enables opening and tilting panoramic electric glass sunroof together with comfort window operation.",
+     "category": "Mirrors & Convenience",
+     "prerequisites": "Panoramic sunroof."
+    },
+    {
+     "id": "passenger_mirror_dip_reverse",
+     "byte": 4,
+     "bit": 0,
+     "name": "Passenger Mirror Dip on Reverse Gear",
+     "detail": "Automatically angles passenger exterior mirror downward when reverse gear is engaged to assist kerb parking.",
+     "category": "Mirrors & Convenience",
+     "prerequisites": "Power folding/memory exterior mirror motor."
+    },
+    {
+     "id": "heated_exterior_mirrors",
+     "byte": 4,
+     "bit": 6,
+     "name": "Heated Exterior Mirrors Active with Defroster",
+     "detail": "Powers electric exterior mirror heating elements when heated rear windscreen defroster is switched on.",
+     "category": "Mirrors & Convenience",
+     "prerequisites": "Heated exterior mirrors."
+    },
+    {
+     "id": "optical_lock_ack",
+     "byte": 1,
+     "bit": 5,
+     "name": "Turn Indicator Flash Acknowledgment on Lock",
+     "detail": "Flashes hazard/turn indicators once upon successful vehicle locking.",
+     "category": "Locking Feedback"
+    },
+    {
+     "id": "optical_unlock_ack",
+     "byte": 1,
+     "bit": 7,
+     "name": "Turn Indicator Flash Acknowledgment on Unlock",
+     "detail": "Flashes hazard/turn indicators twice upon remote unlocking.",
+     "category": "Locking Feedback"
+    },
+    {
+     "id": "acoustic_lock_infotainment_menu",
+     "byte": 1,
+     "bit": 2,
+     "name": "Acoustic Lock Confirmation (Infotainment Menu)",
+     "detail": "Enables lock/unlock acoustic beep setting inside the MIB / Discover Media vehicle settings menu.",
+     "category": "Locking Feedback",
+     "prerequisites": "Factory alarm siren."
+    },
+    {
+     "id": "cornering_lights_via_fogs",
+     "byte": 12,
+     "bit": 4,
+     "name": "Dynamic Cornering Lights via Fog Lamps",
+     "detail": "Fades fog lamp on and off smoothly during cornering maneuvers or indicator usage.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Front fog lamps."
+    },
+    {
+     "id": "front_fog_lights_installed",
+     "byte": 10,
+     "bit": 0,
+     "name": "Front Fog Lamps Installed",
+     "detail": "Enables BCM output stage circuitry for front halogen/LED fog light assemblies.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Front fog lamps."
+    },
+    {
+     "id": "rear_fog_light_installed",
+     "byte": 10,
+     "bit": 1,
+     "name": "Rear Fog Lamp Installed",
+     "detail": "Enables BCM output stage circuitry for high-intensity rear fog safety lamp.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "coming_home_fog_lights",
+     "byte": 10,
+     "bit": 2,
+     "name": "Coming Home / Leaving Home with Fog Lights",
+     "detail": "Uses fog lights instead of xenon/LED low beams for Coming Home lighting to extend bulb life.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Front fog lamps."
+    },
+    {
+     "id": "comfort_turn_signals_5_flashes",
+     "byte": 17,
+     "bit": 3,
+     "name": "Highway Comfort Turn Signals",
+     "detail": "Cycles indicator flash pulses upon soft touch of indicator stalk.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "teardrop_wipe_front",
+     "byte": 3,
+     "bit": 4,
+     "name": "Front Windscreen Teardrop Wipe",
+     "detail": "Performs one delayed wipe across front screen 5 seconds after screenwash spray.",
+     "category": "Wipers & Washers"
+    },
+    {
+     "id": "rear_window_wiper_installed",
+     "byte": 14,
+     "bit": 0,
+     "name": "Rear Window Wiper Installed",
+     "detail": "Enables rear tailgate wiper motor output driver and stalk intermittent control.",
+     "category": "Wipers & Washers",
+     "prerequisites": "Rear wiper."
+    },
+    {
+     "id": "rear_wiper_reverse_sync",
+     "byte": 14,
+     "bit": 4,
+     "name": "Rear Wiper on Reverse Gear Sync",
+     "detail": "Automatically runs rear wiper when selecting reverse gear if front wipers are active.",
+     "category": "Wipers & Washers",
+     "prerequisites": "Rear wiper."
+    },
+    {
+     "id": "heated_rear_window_installed",
+     "byte": 9,
+     "bit": 0,
+     "name": "Heated Rear Defrost Window Installed",
+     "detail": "Controls high-current relay driver for rear windscreen heating grid.",
+     "category": "Wipers & Washers"
+    },
+    {
+     "id": "footwell_ambient_lighting",
+     "byte": 5,
+     "bit": 7,
+     "name": "Interior Footwell Lighting Installed",
+     "detail": "Enables LED/bulb footwell illumination with door open and dimmable ambient drive lighting.",
+     "category": "Interior Lighting",
+     "prerequisites": "Footwell LED units."
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.mqb_cluster_0x17",
+   "title": "MQB Instrument Cluster",
+   "platform": "MQB",
+   "chassisCodes": [
+    "5G",
+    "BA",
+    "AU",
+    "8V",
+    "5F",
+    "5E",
+    "3G",
+    "AD",
+    "BW",
+    "7L",
+    "NS",
+    "KH"
+   ],
+   "address": 23,
+   "requestID": 1812,
+   "codingLength": 3,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "gauge_staging_needle_sweep",
+     "byte": 1,
+     "bit": 0,
+     "name": "Gauge Needle Sweep (Staging / Celebration)",
+     "detail": "Sweeps speedometer and tachometer needles from min to max and back upon ignition activation.",
+     "category": "Gauges & Display",
+     "prerequisites": "Supported instrument cluster revision (Analog & Active Info Display)."
+    },
+    {
+     "id": "lap_timer_active",
+     "byte": 1,
+     "bit": 3,
+     "name": "Lap Timer & Oil Temperature Menu",
+     "detail": "Activates the track lap timer and dedicated engine oil temperature telemetry screen in cluster MFA.",
+     "category": "Gauges & Display",
+     "prerequisites": "Colour multifunction display or fully digital instrument cluster."
+    },
+    {
+     "id": "refuel_quantity_display",
+     "byte": 2,
+     "bit": 2,
+     "name": "Refuel Volume Display (Quantity to Add)",
+     "detail": "Displays the exact liters/gallons needed to fill fuel tank to capacity in 5-liter increments.",
+     "category": "Gauges & Display"
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq25_bcm_0x09",
+   "title": "PQ25 T51 Central Electrics",
+   "platform": "PQ25_T51",
+   "chassisCodes": [
+    "7E",
+    "7F",
+    "7H",
+    "7J",
+    "6R",
+    "6C",
+    "6J",
+    "5J"
+   ],
+   "address": 9,
+   "requestID": 1806,
+   "codingLength": 30,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "selective_central_locking",
+     "byte": 0,
+     "bit": 0,
+     "name": "Selective Door Unlocking (Single Door)",
+     "detail": "First press of remote key fob unlocks driver door only; second press unlocks all doors.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "auto_lock_15kmh",
+     "byte": 0,
+     "bit": 1,
+     "name": "Speed-Dependent Auto Locking (>15 km/h)",
+     "detail": "Automatically locks all passenger and cargo doors when vehicle speed exceeds 15 km/h (anti-carjacking).",
+     "category": "Central Locking"
+    },
+    {
+     "id": "auto_unlock_key_removal",
+     "byte": 0,
+     "bit": 2,
+     "name": "Auto-Unlock on Key Removal",
+     "detail": "Automatically unlocks all doors when the mechanical ignition key is withdrawn from the barrel.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "central_locking_remote_active",
+     "byte": 0,
+     "bit": 5,
+     "name": "Central Locking Remote Control Active",
+     "detail": "Enables wireless RF receiver processing for factory remote key fobs.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "acoustic_lock_chirp",
+     "byte": 1,
+     "bit": 2,
+     "name": "Acoustic Lock Confirmation",
+     "detail": "Sounds brief alarm siren chirp when all vehicle doors and tailgate are securely locked.",
+     "category": "Locking Feedback",
+     "prerequisites": "OEM alarm siren installed."
+    },
+    {
+     "id": "optical_lock_flash",
+     "byte": 1,
+     "bit": 5,
+     "name": "Optical Confirmation on Locking",
+     "detail": "Flashes hazard/turn indicators once upon successful vehicle locking.",
+     "category": "Locking Feedback"
+    },
+    {
+     "id": "optical_unlock_flash",
+     "byte": 1,
+     "bit": 7,
+     "name": "Optical Confirmation on Unlocking",
+     "detail": "Flashes hazard/turn indicators twice upon remote unlocking.",
+     "category": "Locking Feedback"
+    },
+    {
+     "id": "anti_theft_siren_installed",
+     "byte": 2,
+     "bit": 4,
+     "name": "Anti-Theft Alarm Siren Installed",
+     "detail": "Enables LIN-bus communication with the internal battery-backed alarm sounder (H12).",
+     "category": "Security & Alarm",
+     "prerequisites": "Physical alarm sounder hardware."
+    },
+    {
+     "id": "comfort_windows_remote",
+     "byte": 3,
+     "bit": 0,
+     "name": "Comfort Window Operation via Remote Key",
+     "detail": "Allows opening and closing electric power windows by holding the remote key fob buttons.",
+     "category": "Windows & Convenience",
+     "prerequisites": "Power electric front windows."
+    },
+    {
+     "id": "teardrop_wipe_front",
+     "byte": 3,
+     "bit": 4,
+     "name": "Front Windscreen Teardrop Wipe",
+     "detail": "Performs one delayed wipe across the front windscreen 5 seconds after washing to clear fluid runoff.",
+     "category": "Wipers & Washers"
+    },
+    {
+     "id": "rear_wiper_installed",
+     "byte": 3,
+     "bit": 7,
+     "name": "Rear Window Wiper Installed",
+     "detail": "Enables power feed and stalk control for tailgate rear wiper motor.",
+     "category": "Wipers & Washers",
+     "prerequisites": "Tailgate rear wiper equipped."
+    },
+    {
+     "id": "heated_mirror_defogger_sync",
+     "byte": 4,
+     "bit": 0,
+     "name": "Heated Mirrors Synced with Rear Defogger",
+     "detail": "Automatically activates exterior heated door mirrors when the rear window defogger switch is engaged.",
+     "category": "Windows & Convenience",
+     "prerequisites": "Heated mirror glass equipped."
+    },
+    {
+     "id": "rain_closing_windows",
+     "byte": 4,
+     "bit": 5,
+     "name": "Rain-Closing Windows",
+     "detail": "Automatically winds up open windows if rain is sensed while vehicle is locked and parked.",
+     "category": "Windows & Convenience",
+     "prerequisites": "Rain/Light sensor (RLS) installed."
+    },
+    {
+     "id": "drl_active",
+     "byte": 8,
+     "bit": 0,
+     "name": "Daytime Running Lights (DRL) Active",
+     "detail": "Master switch enabling dedicated daytime running lamps when ignition is switched ON.",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "drl_selectable_in_mfa",
+     "byte": 8,
+     "bit": 1,
+     "name": "DRL Toggle in Cluster Display (MFA)",
+     "detail": "Adds Daytime Running Lights ON/OFF checkbox to the Instrument Cluster multifunction display menu.",
+     "category": "Daytime Running Lights",
+     "prerequisites": "Higher-specification instrument cluster with multifunction display."
+    },
+    {
+     "id": "headlight_washers_installed",
+     "byte": 9,
+     "bit": 0,
+     "name": "Headlight Washer System Installed (SRA)",
+     "detail": "Enables high-pressure bumper headlight washer pump activation every 5 windscreen wash cycles.",
+     "category": "Wipers & Washers",
+     "prerequisites": "Headlight washer pump and bumper jets."
+    },
+    {
+     "id": "leaving_home_active",
+     "byte": 10,
+     "bit": 1,
+     "name": "Leaving Home Illumination",
+     "detail": "Illuminates headlights/sidelights when vehicle is unlocked via remote key in the dark.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Rain/Light sensor with Auto headlight switch."
+    },
+    {
+     "id": "coming_home_active",
+     "byte": 10,
+     "bit": 2,
+     "name": "Coming Home Illumination",
+     "detail": "Maintains exterior lighting after ignition is switched off to guide occupant to house.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "drl_via_low_beam",
+     "byte": 11,
+     "bit": 0,
+     "name": "DRL via Dipped Beam Headlights",
+     "detail": "Operates dipped low beam headlights as Daytime Running Lights (Scandinavian mode).",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "drl_via_fog_lights",
+     "byte": 11,
+     "bit": 2,
+     "name": "DRL via Front Fog Lights (North America)",
+     "detail": "Illuminates front fog lamps as daytime running lights instead of main headlights.",
+     "category": "Daytime Running Lights",
+     "prerequisites": "Front fog lamps installed."
+    },
+    {
+     "id": "cornering_fog_lights",
+     "byte": 12,
+     "bit": 0,
+     "name": "Dynamic Cornering Fog Lights",
+     "detail": "Illuminates the front fog lamp on the steered or indicated side during low-speed maneuvers (below 40 km/h).",
+     "category": "Exterior Lighting",
+     "prerequisites": "Front fog lamps must be physically installed and wired."
+    },
+    {
+     "id": "coming_home_flasher",
+     "byte": 12,
+     "bit": 2,
+     "name": "Coming Home (Stalk Triggered)",
+     "detail": "Activates Coming Home lighting for 30 seconds upon pulling high-beam flash stalk after ignition OFF.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "parking_lights_single_side",
+     "byte": 13,
+     "bit": 0,
+     "name": "Single-Side Parking Lights",
+     "detail": "Illuminates side lights on the chosen side when turn indicator stalk is left up/down with ignition off.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "drl_handbrake_off",
+     "byte": 14,
+     "bit": 1,
+     "name": "Deactivate DRL with Parking Brake",
+     "detail": "Shuts off daytime running lamps whenever the mechanical handbrake lever is engaged.",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "rear_wipe_reverse",
+     "byte": 14,
+     "bit": 4,
+     "name": "Rear Wiper on Reverse Gear",
+     "detail": "Automatically sweeps rear window wiper once when reverse gear is engaged with front wipers active.",
+     "category": "Wipers & Washers",
+     "prerequisites": "Rear wiper must be physically equipped."
+    },
+    {
+     "id": "emergency_brake_flash",
+     "byte": 16,
+     "bit": 1,
+     "name": "Emergency Brake Hazard Flashing",
+     "detail": "Automatically pulses hazard warning flashers rapidly during severe deceleration or ABS intervention.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "emergency_brake_light_flash",
+     "byte": 16,
+     "bit": 2,
+     "name": "Emergency Brake Light Flashing",
+     "detail": "Rapidly flashes rear brake lights under heavy threshold braking.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "comfort_turn_signals",
+     "byte": 17,
+     "bit": 3,
+     "name": "Highway Comfort Turn Signals",
+     "detail": "Flashing cycle pulses 3 times when the turn indicator stalk is lightly tapped.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "front_fog_lights_installed",
+     "byte": 21,
+     "bit": 0,
+     "name": "Front Fog Lights Installed",
+     "detail": "Registers physical front fog lamp wiring and light switch front fog position.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Front fog lamps."
+    },
+    {
+     "id": "footwell_lights_installed",
+     "byte": 23,
+     "bit": 2,
+     "name": "Footwell Interior Lighting Installed",
+     "detail": "Enables ambient driver and passenger footwell lighting circuits upon door opening.",
+     "category": "Interior Lighting",
+     "prerequisites": "Footwell lamp wiring."
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq25_climatronic_0x08",
+   "title": "PQ25 T51 Air Conditioning",
+   "platform": "PQ25_T51",
+   "chassisCodes": [
+    "7E",
+    "7F",
+    "7H"
+   ],
+   "address": 8,
+   "requestID": 1862,
+   "codingLength": 4,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "recirculation_memory",
+     "byte": 0,
+     "bit": 2,
+     "name": "Air Recirculation Memory State",
+     "detail": "Retains manual recirculated air setting between ignition cycles.",
+     "category": "Air Conditioning"
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq25_cluster_0x17",
+   "title": "PQ25 T51 Instrument Cluster",
+   "platform": "PQ25_T51",
+   "chassisCodes": [
+    "7E",
+    "7F",
+    "7H"
+   ],
+   "address": 23,
+   "requestID": 1812,
+   "codingLength": 3,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "needle_sweep_staging",
+     "byte": 1,
+     "bit": 0,
+     "name": "Gauge Needle Sweep (Staging)",
+     "detail": "Sweeps speedometer and tachometer needles to maximum position and back upon turning ignition ON.",
+     "category": "Gauges & Display",
+     "prerequisites": "Supported instrument cluster revision with multifunction display."
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq25_gateway_0x19",
+   "title": "PQ25 T51 Gateway",
+   "platform": "PQ25_T51",
+   "chassisCodes": [
+    "7E",
+    "7F",
+    "7H"
+   ],
+   "address": 25,
+   "requestID": 1808,
+   "codingLength": 6,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "trailer_module_installed",
+     "byte": 3,
+     "bit": 2,
+     "name": "Trailer Detection Module (J345)",
+     "detail": "Enables CAN communication and lighting coordination for factory or aftermarket towbar module.",
+     "category": "Installation List",
+     "prerequisites": "Physical towbar wiring kit installed."
+    },
+    {
+     "id": "navigation_module_installed",
+     "byte": 2,
+     "bit": 4,
+     "name": "Navigation System (RNS/Discover)",
+     "detail": "Registers headunit navigation bus on Gateway installation table.",
+     "category": "Installation List"
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq25_pdc_0x10",
+   "title": "PQ25 T51 Park Assist",
+   "platform": "PQ25_T51",
+   "chassisCodes": [
+    "7E",
+    "7F",
+    "7H"
+   ],
+   "address": 16,
+   "requestID": 1844,
+   "codingLength": 2,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "optical_parking_system",
+     "byte": 0,
+     "bit": 4,
+     "name": "Optical Parking System (OPS) Display",
+     "detail": "Enables graphic visual proximity vehicle silhouette on headunit screen.",
+     "category": "Parking Aids",
+     "prerequisites": "Compatible infotainment headunit."
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq35_bcm_0x09",
+   "title": "PQ35 Central Electrics",
+   "platform": "PQ35",
+   "chassisCodes": [
+    "1K",
+    "5K",
+    "AJ",
+    "2K",
+    "2C",
+    "1T",
+    "5N",
+    "13",
+    "8P",
+    "1P",
+    "1Z",
+    "3C",
+    "36"
+   ],
+   "address": 9,
+   "requestID": 1806,
+   "codingLength": 30,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "selective_central_locking",
+     "byte": 0,
+     "bit": 0,
+     "name": "Selective Door Unlocking",
+     "detail": "First press unlocks driver door; second press unlocks passenger and boot doors.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "auto_lock_15kmh",
+     "byte": 0,
+     "bit": 1,
+     "name": "Auto-Locking (>15 km/h)",
+     "detail": "Automatically locks all doors once vehicle speed reaches 15 km/h.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "auto_unlock_key_removal",
+     "byte": 0,
+     "bit": 2,
+     "name": "Auto-Unlock on Key Removal",
+     "detail": "Unlocks vehicle doors automatically when ignition key is pulled from ignition barrel.",
+     "category": "Central Locking"
+    },
+    {
+     "id": "acoustic_lock_chirp",
+     "byte": 1,
+     "bit": 2,
+     "name": "Acoustic Lock Confirmation (Horn/Siren Chirp)",
+     "detail": "Emits short acoustic chirp upon vehicle locking via remote fob.",
+     "category": "Locking Feedback",
+     "prerequisites": "Alarm siren installed."
+    },
+    {
+     "id": "optical_lock_flash",
+     "byte": 1,
+     "bit": 5,
+     "name": "Optical Indicator Blink on Lock",
+     "detail": "Flashes turn indicators once when vehicle is locked.",
+     "category": "Locking Feedback"
+    },
+    {
+     "id": "comfort_windows_remote",
+     "byte": 3,
+     "bit": 0,
+     "name": "Comfort Window Operation via Remote",
+     "detail": "Allows opening/closing windows by holding lock/unlock buttons on key fob.",
+     "category": "Windows & Convenience"
+    },
+    {
+     "id": "teardrop_wipe_front",
+     "byte": 3,
+     "bit": 4,
+     "name": "Windscreen Teardrop Wiping",
+     "detail": "Executes one final wipe 5 seconds after screenwash spray.",
+     "category": "Wipers & Washers"
+    },
+    {
+     "id": "rain_closing_windows",
+     "byte": 4,
+     "bit": 5,
+     "name": "Rain-Closing Windows & Sunroof",
+     "detail": "Automatically closes open windows and sunroof if rain is detected while vehicle is locked.",
+     "category": "Windows & Convenience",
+     "prerequisites": "Rain/Light sensor equipped."
+    },
+    {
+     "id": "coming_home_automatic",
+     "byte": 10,
+     "bit": 1,
+     "name": "Coming Home Automatic Mode",
+     "detail": "Coming Home lights trigger automatically on door open when dark without requiring stalk flash.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Rain/Light sensor with Auto headlight switch."
+    },
+    {
+     "id": "leaving_home_active",
+     "byte": 10,
+     "bit": 2,
+     "name": "Leaving Home Illumination",
+     "detail": "Illuminates headlights upon remote unlocking at night.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Rain/Light sensor."
+    },
+    {
+     "id": "drl_via_fog_lights",
+     "byte": 11,
+     "bit": 2,
+     "name": "DRL via Front Fog Lights",
+     "detail": "Runs front fog lamps as Daytime Running Lights instead of main dipped beams.",
+     "category": "Daytime Running Lights",
+     "prerequisites": "Front fog lamps."
+    },
+    {
+     "id": "cornering_fog_lights",
+     "byte": 12,
+     "bit": 0,
+     "name": "Dynamic Cornering Fog Lights",
+     "detail": "Turns on corresponding fog lamp when steering or indicating at low speed.",
+     "category": "Exterior Lighting",
+     "prerequisites": "Front fog lamps."
+    },
+    {
+     "id": "drl_handbrake_off",
+     "byte": 14,
+     "bit": 1,
+     "name": "Deactivate DRL with Handbrake",
+     "detail": "Turns off daytime running lamps whenever parking brake is engaged.",
+     "category": "Daytime Running Lights"
+    },
+    {
+     "id": "rear_wipe_reverse",
+     "byte": 14,
+     "bit": 4,
+     "name": "Rear Wiper on Reverse Gear",
+     "detail": "Wipes rear window when reverse gear is selected with front wipers running.",
+     "category": "Wipers & Washers"
+    },
+    {
+     "id": "emergency_brake_flash",
+     "byte": 16,
+     "bit": 1,
+     "name": "Emergency Brake Hazard Flashing",
+     "detail": "Flashes hazard lights under emergency deceleration.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "comfort_turn_signals",
+     "byte": 17,
+     "bit": 3,
+     "name": "Highway Comfort Turn Signals (3 Flashes)",
+     "detail": "3 turn indicator flashes on light tap of stalk.",
+     "category": "Exterior Lighting"
+    },
+    {
+     "id": "footwell_lights_installed",
+     "byte": 20,
+     "bit": 0,
+     "name": "Footwell Ambient Lighting Active",
+     "detail": "Enables ambient footwell lighting circuit.",
+     "category": "Interior Lighting",
+     "prerequisites": "Footwell lights."
+    }
+   ]
+  },
+  {
+   "id": "vibesodb2.pq35_cluster_0x17",
+   "title": "PQ35 Instrument Cluster",
+   "platform": "PQ35",
+   "chassisCodes": [
+    "1K",
+    "5K",
+    "AJ",
+    "2K",
+    "2C",
+    "1T",
+    "5N",
+    "13",
+    "8P",
+    "1P",
+    "1Z",
+    "3C",
+    "36"
+   ],
+   "address": 23,
+   "requestID": 1812,
+   "codingLength": 3,
+   "source": "vibesODB2 community definitions (github.com/vibesODB2)",
+   "license": "MIT",
+   "verified": false,
+   "userCreated": false,
+   "labels": [
+    {
+     "id": "needle_sweep_staging",
+     "byte": 1,
+     "bit": 0,
+     "name": "Gauge Needle Sweep (Staging / Celebration)",
+     "detail": "Sweeps speedometer and tachometer needles from 0 to max and back upon turning ignition ON.",
+     "category": "Gauges & Display",
+     "prerequisites": "Cluster revision with multifunction display."
+    },
+    {
+     "id": "digital_speed_mfa",
+     "byte": 2,
+     "bit": 3,
+     "name": "Large Digital Speed Display in MFA",
+     "detail": "Shows large digital speedometer reading on central instrument cluster display.",
+     "category": "Gauges & Display",
+     "prerequisites": "Multifunction display."
+    }
+   ]
+  }
+ ]
+}

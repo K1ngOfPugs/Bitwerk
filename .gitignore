@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+*.xcodeproj/
+!App/*.xcodeproj/
+DerivedData/
+build/
+*.ipa
+xcuserdata/
+Packages/VAGKit/.build/
+Packages/VAGKit/Package.resolved
